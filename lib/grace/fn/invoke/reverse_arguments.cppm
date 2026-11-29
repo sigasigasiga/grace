@@ -28,18 +28,18 @@ constexpr auto impl(std::index_sequence<Is...>, F &&fn, Args &&...args)
 export template<typename F, typename... Args>
 constexpr auto reverse_arguments(F &&fn, Args &&...args)
     noexcept(noexcept(detail::reverse_arguments::impl(
-        std::index_sequence_for<Args...>{},
+        std::index_sequence_for<Args...>(),
         std::forward<F>(fn),
         std::forward<Args>(args)...
     )))
     -> decltype(detail::reverse_arguments::impl(
-        std::index_sequence_for<Args...>{},
+        std::index_sequence_for<Args...>(),
         std::forward<F>(fn),
         std::forward<Args>(args)...
     ))
 {
     return detail::reverse_arguments::impl(
-        std::index_sequence_for<Args...>{},
+        std::index_sequence_for<Args...>(),
         std::forward<F>(fn),
         std::forward<Args>(args)...
     );

@@ -19,10 +19,10 @@ export namespace grace::fn::bind {
 
 template<typename... Fs>
 [[nodiscard]] constexpr auto pipe(Fs &&...fs)
-    noexcept(noexcept(std::bind_front(fold_op{}, std::tuple{std::forward<Fs>(fs)...})))
-    -> decltype(std::bind_front(fold_op{}, std::tuple{std::forward<Fs>(fs)...}))
+    noexcept(noexcept(std::bind_front(fold_op(), std::tuple(std::forward<Fs>(fs)...))))
+    -> decltype(std::bind_front(fold_op(), std::tuple(std::forward<Fs>(fs)...)))
 {
-    return std::bind_front(fold_op{}, std::tuple{std::forward<Fs>(fs)...});
+    return std::bind_front(fold_op(), std::tuple(std::forward<Fs>(fs)...));
 }
 
 } // namespace grace::fn::bind

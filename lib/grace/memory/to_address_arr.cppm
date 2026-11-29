@@ -35,10 +35,10 @@ constexpr auto impl(Ptr const &ptr, grace::meta::overload_priority<1>)
 
 // same as `grace::memory::to_address` but supports `{unique,shared}_ptr<T[]>`
 export [[nodiscard]] constexpr auto to_address_arr(auto const &ptr)
-    noexcept(noexcept(detail::to_address_arr::impl(ptr, meta::overload_priority<1>{})))
-    -> decltype(detail::to_address_arr::impl(ptr, meta::overload_priority<1>{}))
+    noexcept(noexcept(detail::to_address_arr::impl(ptr, meta::overload_priority<1>())))
+    -> decltype(detail::to_address_arr::impl(ptr, meta::overload_priority<1>()))
 {
-    return detail::to_address_arr::impl(ptr, meta::overload_priority<1>{});
+    return detail::to_address_arr::impl(ptr, meta::overload_priority<1>());
 }
 
 } // namespace grace::memory

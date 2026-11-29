@@ -19,10 +19,10 @@ export namespace grace::fn::wrap::args {
 
 template<typename F>
 [[nodiscard]] constexpr auto unwrap_reference(F &&fn)
-    noexcept(noexcept(std::bind_front(unwrap_reference_op{}, std::forward<F>(fn))))
-    -> decltype(std::bind_front(unwrap_reference_op{}, std::forward<F>(fn)))
+    noexcept(noexcept(std::bind_front(unwrap_reference_op(), std::forward<F>(fn))))
+    -> decltype(std::bind_front(unwrap_reference_op(), std::forward<F>(fn)))
 {
-    return std::bind_front(unwrap_reference_op{}, std::forward<F>(fn));
+    return std::bind_front(unwrap_reference_op(), std::forward<F>(fn));
 }
 
 } // namespace grace::fn::wrap::args

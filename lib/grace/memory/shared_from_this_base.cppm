@@ -101,7 +101,7 @@ public:
     requires std::constructible_from<T, sftb_tag, Args &&...>
     [[nodiscard]] static auto operator()(Args &&...args)
     {
-        return std::make_shared<T>(sftb_tag{}, std::forward<Args>(args)...);
+        return std::make_shared<T>(sftb_tag(), std::forward<Args>(args)...);
     }
 };
 

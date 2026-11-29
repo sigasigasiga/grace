@@ -79,18 +79,18 @@ template<
 >
 constexpr auto get_arg(p<1>, FwdBoundTuple &&bound, Args &&...args)
     noexcept(noexcept(invoke_with_some_args(
-        std::make_index_sequence<ArgCount>{},
+        std::make_index_sequence<ArgCount>(),
         get<I>(std::forward<FwdBoundTuple>(bound)),
         std::forward<Args>(args)...
     )))
     -> decltype(invoke_with_some_args(
-        std::make_index_sequence<ArgCount>{},
+        std::make_index_sequence<ArgCount>(),
         get<I>(std::forward<FwdBoundTuple>(bound)),
         std::forward<Args>(args)...
     ))
 {
     return invoke_with_some_args(
-        std::make_index_sequence<ArgCount>{},
+        std::make_index_sequence<ArgCount>(),
         get<I>(std::forward<FwdBoundTuple>(bound)),
         std::forward<Args>(args)...
     );
@@ -106,7 +106,7 @@ constexpr auto invoke_helper(
     noexcept(noexcept(std::invoke(
         std::forward<F>(fn),
         (get_arg<Is>)(
-            p<1>{},
+            p<1>(),
             std::forward<BoundTuple>(bound),
             std::forward<Args>(args)...
         )...
@@ -114,7 +114,7 @@ constexpr auto invoke_helper(
     -> decltype(std::invoke(
         std::forward<F>(fn),
         (get_arg<Is>)(
-            p<1>{},
+            p<1>(),
             std::forward<BoundTuple>(bound),
             std::forward<Args>(args)...
         )...
@@ -123,7 +123,7 @@ constexpr auto invoke_helper(
     return std::invoke(
         std::forward<F>(fn),
         (get_arg<Is>)(
-            p<1>{},
+            p<1>(),
             std::forward<BoundTuple>(bound),
             std::forward<Args>(args)...
         )...
@@ -160,20 +160,20 @@ public:
     requires (sizeof...(Args) == ArgCount)
     constexpr auto operator()(this Self &&self, Args &&...args)
         noexcept(noexcept((invoke_helper)(
-            std::make_index_sequence<std::tuple_size_v<BoundTuple>>{},
+            std::make_index_sequence<std::tuple_size_v<BoundTuple>>(),
             grace::utility::private_base_cast<FwdSelf>(self).m_fn,
             grace::utility::private_base_cast<FwdSelf>(self).m_bound,
             std::forward<Args>(args)...
         )))
         -> decltype((invoke_helper)(
-            std::make_index_sequence<std::tuple_size_v<BoundTuple>>{},
+            std::make_index_sequence<std::tuple_size_v<BoundTuple>>(),
             grace::utility::private_base_cast<FwdSelf>(self).m_fn,
             grace::utility::private_base_cast<FwdSelf>(self).m_bound,
             std::forward<Args>(args)...
         ))
     {
         return (invoke_helper)(
-            std::make_index_sequence<std::tuple_size_v<BoundTuple>>{},
+            std::make_index_sequence<std::tuple_size_v<BoundTuple>>(),
             grace::utility::private_base_cast<FwdSelf>(self).m_fn,
             grace::utility::private_base_cast<FwdSelf>(self).m_bound,
             std::forward<Args>(args)...
@@ -218,7 +218,7 @@ constexpr std::size_t count_arg(p<0>) {
 
 template<typename ...FwdBoundArgs>
 constexpr auto count_args() {
-    return std::ranges::max({0uz, (count_arg<std::remove_cvref_t<FwdBoundArgs>>(p<1>{}))...});
+    return std::ranges::max({0uz, (count_arg<std::remove_cvref_t<FwdBoundArgs>>(p<1>()))...});
 }
 
 template<std::size_t ArgCount, typename ...Rest>

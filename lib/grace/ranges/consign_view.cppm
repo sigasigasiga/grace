@@ -23,8 +23,8 @@ private:
 
 public:
     constexpr consign_view(View view, Value value)
-        : m_view{std::move(view)}
-        , m_value{std::move(value)}
+        : m_view(std::move(view))
+        , m_value(std::move(value))
     {
     }
 
@@ -71,7 +71,7 @@ class consign_closure : public std::ranges::range_adaptor_closure<consign_closur
 {
 public:
     constexpr consign_closure(Value value)
-        : value_{std::move(value)}
+        : value_(std::move(value))
     {
     }
 
