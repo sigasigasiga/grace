@@ -14,17 +14,12 @@ public:
 public:
     constexpr string_literal() = default;
 
-    constexpr string_literal(char const (&str)[N])
-    {
-        if (str[N - 1] == '\0') {
-            std::ranges::copy(str, std::ranges::begin(data));
-        } else {
-            throw std::invalid_argument{"the string must be null-terminated"};
-        }
+    constexpr string_literal(char const (&str)[N]) {
+        std::ranges::copy(str, std::ranges::begin(data));
     }
 
 public:
-    [[nodiscard]] constexpr std::string_view as_view() const noexcept { return data; }
+    [[nodiscard]] constexpr std::string_view as_view() const noexcept { return std::string_view(data, size); }
     [[nodiscard]] constexpr operator std::string_view() const noexcept { return as_view(); }
 
 public:
