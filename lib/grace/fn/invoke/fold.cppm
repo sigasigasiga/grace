@@ -27,21 +27,21 @@ constexpr auto impl(
     Args &&...args
 )
     noexcept(noexcept(impl(
-        adl_tag{},
-        std::index_sequence<Is...>{},
+        adl_tag(),
+        std::index_sequence<Is...>(),
         std::forward<FnTuple>(tup),
         std::invoke(get<I>(std::forward<FnTuple>(tup)), std::forward<Args>(args)...)
     )))
     -> decltype(impl(
-        adl_tag{},
-        std::index_sequence<Is...>{},
+        adl_tag(),
+        std::index_sequence<Is...>(),
         std::forward<FnTuple>(tup),
         std::invoke(get<I>(std::forward<FnTuple>(tup)), std::forward<Args>(args)...)
     ))
 {
     return impl(
-        adl_tag{},
-        std::index_sequence<Is...>{},
+        adl_tag(),
+        std::index_sequence<Is...>(),
         std::forward<FnTuple>(tup),
         std::invoke(get<I>(std::forward<FnTuple>(tup)), std::forward<Args>(args)...)
     );
@@ -52,20 +52,20 @@ constexpr auto impl(
 export template<typename FnTuple, typename ...Args>
 constexpr auto fold(FnTuple &&tup, Args &&...args)
     noexcept(noexcept(detail::fold::impl(
-        detail::fold::adl_tag{},
+        detail::fold::adl_tag(),
         tuple::index_sequence_for_tuple<FnTuple>(),
         std::forward<FnTuple>(tup),
         std::forward<Args>(args)...
     )))
     -> decltype(detail::fold::impl(
-        detail::fold::adl_tag{},
+        detail::fold::adl_tag(),
         tuple::index_sequence_for_tuple<FnTuple>(),
         std::forward<FnTuple>(tup),
         std::forward<Args>(args)...
     ))
 {
     return detail::fold::impl(
-        detail::fold::adl_tag{},
+        detail::fold::adl_tag(),
         tuple::index_sequence_for_tuple<FnTuple>(),
         std::forward<FnTuple>(tup),
         std::forward<Args>(args)...

@@ -15,10 +15,10 @@ class adl_tag {};
 
 template<typename Ptr>
 constexpr auto impl(adl_tag, Ptr const &ptr, p<0>)
-    noexcept(noexcept(impl(adl_tag{}, ptr.operator->(), p<2>{})))
-    -> decltype(impl(adl_tag{}, ptr.operator->(), p<2>{}))
+    noexcept(noexcept(impl(adl_tag(), ptr.operator->(), p<2>())))
+    -> decltype(impl(adl_tag(), ptr.operator->(), p<2>()))
 {
-    return impl(adl_tag{}, ptr.operator->(), p<2>{});
+    return impl(adl_tag(), ptr.operator->(), p<2>());
 }
 
 template<typename Ptr>
@@ -40,10 +40,10 @@ constexpr T *impl(adl_tag, T *ptr, p<2>) noexcept
 
 // like `std::to_address` but is SFINAE-friendly
 export [[nodiscard]] constexpr auto to_address(auto const &ptr)
-    noexcept(noexcept(detail::to_address::impl(detail::to_address::adl_tag{}, ptr, detail::to_address::p<2>{})))
-    -> decltype(detail::to_address::impl(detail::to_address::adl_tag{}, ptr, detail::to_address::p<2>{}))
+    noexcept(noexcept(detail::to_address::impl(detail::to_address::adl_tag(), ptr, detail::to_address::p<2>())))
+    -> decltype(detail::to_address::impl(detail::to_address::adl_tag(), ptr, detail::to_address::p<2>()))
 {
-    return detail::to_address::impl(detail::to_address::adl_tag{}, ptr, detail::to_address::p<2>{});
+    return detail::to_address::impl(detail::to_address::adl_tag(), ptr, detail::to_address::p<2>());
 }
 
 } // namespace grace::memory

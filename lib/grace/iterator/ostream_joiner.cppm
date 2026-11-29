@@ -21,16 +21,16 @@ public:
 
 public:
     ostream_joiner(ostream_type &os, DelimT const &delim)
-        : m_os{std::addressof(os)}
-        , m_delim{delim}
-        , m_first{true}
+        : m_os(std::addressof(os))
+        , m_delim(delim)
+        , m_first(true)
     {
     }
 
     ostream_joiner(ostream_type &os, DelimT &&delim)
-        : m_os{std::addressof(os)}
-        , m_delim{std::move(delim)}
-        , m_first{true}
+        : m_os(std::addressof(os))
+        , m_delim(std::move(delim))
+        , m_first(true)
     {
     }
 
@@ -68,7 +68,7 @@ private:
 template<typename CharT, typename Traits, typename DelimT>
 auto make_ostream_joiner(std::basic_ostream<CharT, Traits> &os, DelimT &&delim)
 {
-    return ostream_joiner<std::decay_t<DelimT>, CharT, Traits>{os, std::forward<DelimT>(delim)};
+    return ostream_joiner<std::decay_t<DelimT>, CharT, Traits>(os, std::forward<DelimT>(delim));
 }
 
 } // namespace grace::iterator

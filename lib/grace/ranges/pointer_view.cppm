@@ -25,16 +25,16 @@ public:
             std::is_nothrow_move_constructible_v<Ptr> &&
             std::is_nothrow_move_constructible_v<Sent>
         )
-        : m_ptr{std::move(ptr)}
-        , m_sent{std::move(sent)}
+        : m_ptr(std::move(ptr))
+        , m_sent(std::move(sent))
     {
     }
 
     constexpr pointer_view(Ptr ptr, std::size_t n)
         noexcept(std::is_nothrow_move_constructible_v<Ptr>)
         requires std::same_as<Sent, typename std::pointer_traits<Ptr>::element_type *>
-        : m_ptr{std::move(ptr)}
-        , m_sent{memory::to_address_arr(m_ptr) + n}
+        : m_ptr(std::move(ptr))
+        , m_sent(memory::to_address_arr(m_ptr) + n)
     {
     }
 

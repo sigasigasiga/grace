@@ -17,10 +17,10 @@ export namespace grace::fn::wrap::args {
 
 template<typename F>
 [[nodiscard]] constexpr auto apply(F &&f)
-    noexcept(noexcept(std::bind_front(apply_op{}, std::forward<F>(f))))
-    -> decltype(std::bind_front(apply_op{}, std::forward<F>(f)))
+    noexcept(noexcept(std::bind_front(apply_op(), std::forward<F>(f))))
+    -> decltype(std::bind_front(apply_op(), std::forward<F>(f)))
 {
-    return std::bind_front(apply_op{}, std::forward<F>(f));
+    return std::bind_front(apply_op(), std::forward<F>(f));
 }
 
 } // namespace grace::fn::wrap::args
