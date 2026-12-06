@@ -92,7 +92,7 @@ read_only_value(T) -> read_only_value<T>;
 
 } // namespace grace::utility
 
-export template<typename T>
+template<typename T>
 struct std::hash<grace::utility::read_only_value<T>> : private std::hash<T>
 {
 public:

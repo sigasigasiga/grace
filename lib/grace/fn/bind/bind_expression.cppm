@@ -27,6 +27,6 @@ template<typename F>
 
 } // namespace grace::fn::bind
 
-export template<typename F>
+template<typename F>
 class std::is_bind_expression<grace::fn::bind::bind_expression<F>> : public std::true_type
 {};

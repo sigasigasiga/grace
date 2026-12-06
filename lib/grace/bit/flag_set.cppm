@@ -60,7 +60,7 @@ private:
 
 using grace::bit::flag_set;
 
-export template<typename T>
+template<typename T>
 struct std::hash<flag_set<T>>
 {
     [[nodiscard]] constexpr static auto operator()(flag_set<T> set)
