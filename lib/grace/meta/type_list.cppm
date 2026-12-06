@@ -1,8 +1,8 @@
 export module grace.meta:type_list;
 
-export namespace grace::meta {
+namespace grace::meta {
 
-template<typename... Ts>
+export template<typename... Ts>
 class [[nodiscard]] type_list
 {
 public:

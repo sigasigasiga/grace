@@ -4,9 +4,9 @@ import std;
 
 import grace.utility;
 
-export namespace grace::fn::invoke {
+namespace grace::fn::invoke {
 
-template<typename F, typename... Args>
+export template<typename F, typename... Args>
 constexpr auto unwrap_reference(F &&f, Args &&...args)
     noexcept(noexcept(std::invoke(
         std::forward<F>(f),

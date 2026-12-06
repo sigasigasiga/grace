@@ -2,7 +2,7 @@ export module grace.utility:private_base_cast;
 
 import std;
 
-export namespace grace::utility {
+namespace grace::utility {
 
 // https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p0847r7.html#the-shadowing-mitigation-private-inheritance-problem
 //
@@ -10,7 +10,7 @@ export namespace grace::utility {
 // 1. It is SFINAE-friendly like the builtin casts
 // 2. It doesn't differentiate between xvalues and prvalues like the builtin casts
 //    (e.g. `const_cast<int &&>(std::move(x))` works, but `const_cast<int &&>(3)` doesn't)
-template<typename CvRefTo, typename CvFrom, typename CvTo = std::remove_reference_t<CvRefTo>>
+export template<typename CvRefTo, typename CvFrom, typename CvTo = std::remove_reference_t<CvRefTo>>
 [[nodiscard]] constexpr CvRefTo private_base_cast(CvFrom &from) noexcept
     requires std::is_reference_v<CvRefTo> &&
              std::is_base_of_v<CvTo, CvFrom> &&

@@ -2,12 +2,12 @@ export module grace.fn.op:ref;
 
 import std;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
 // `std::ref` that is created from an rvalue reference is *not* SFINAE-out.
 // Even though I don't like that, I prefer to be consistent with STL.
 
-class ref
+export class ref
 {
 public:
     template<typename T>
@@ -17,7 +17,7 @@ public:
     }
 };
 
-class cref
+export class cref
 {
 public:
     template<typename T>

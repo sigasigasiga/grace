@@ -2,9 +2,9 @@ export module grace.fn.op:cast;
 
 import std;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-template<typename To>
+export template<typename To>
 class [[nodiscard]] static_value_cast
 {
 public:
@@ -19,7 +19,7 @@ public:
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename To>
+export template<typename To>
 class [[nodiscard]] dynamic_value_cast
 {
 public:
@@ -34,7 +34,7 @@ public:
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename To>
+export template<typename To>
 class [[nodiscard]] const_value_cast
 {
 public:
@@ -49,7 +49,7 @@ public:
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename To>
+export template<typename To>
 class [[nodiscard]] reinterpret_value_cast
 {
 public:
@@ -64,7 +64,7 @@ public:
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename To>
+export template<typename To>
 class [[nodiscard]] c_style_cast
 {
 public:

@@ -4,9 +4,9 @@ import std;
 
 import :stored_func_invoker;
 
-export namespace grace::fn::bind {
+namespace grace::fn::bind {
 
-template<typename F>
+export template<typename F>
 class [[nodiscard]] bind_expression : public stored_func_invoker<F>
 {
 public:
@@ -17,7 +17,7 @@ template<typename F>
 bind_expression(F) -> bind_expression<F>;
 
 // TODO: move to `fn.wrap`? which `wrap` tho: `wrap.args`/`wrap.ret`/`wrap`/`wrap.something`?
-template<typename F>
+export template<typename F>
 [[nodiscard]] constexpr auto make_bind_expression(F &&fn)
     noexcept(noexcept(bind_expression(std::forward<F>(fn))))
     -> decltype(bind_expression(std::forward<F>(fn)))

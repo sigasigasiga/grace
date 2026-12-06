@@ -4,9 +4,9 @@ import std;
 
 import grace.tuple;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-template<typename T>
+export template<typename T>
 class [[nodiscard]] get_by_type
 {
 public:
@@ -28,7 +28,7 @@ public:
     }
 };
 
-template<auto V>
+export template<auto V>
 class [[nodiscard]] get_by_value
 {
 public:
@@ -50,13 +50,13 @@ public:
     }
 };
 
-template<typename T>
+export template<typename T>
 constexpr get_by_type<T> make_get() noexcept
 {
     return {};
 }
 
-template<auto V>
+export template<auto V>
 constexpr get_by_value<V> make_get() noexcept
 {
     return {};
@@ -65,7 +65,7 @@ constexpr get_by_value<V> make_get() noexcept
 // -------------------------------------------------------------------------------------------------
 
 // same as `get_by_value` but also check if the type satisfies `pair_like`
-class [[nodiscard]] get_key
+export class [[nodiscard]] get_key
 {
 public:
     template<tuple::pair_like FwdPair>
@@ -77,7 +77,7 @@ public:
     }
 };
 
-class [[nodiscard]] get_value
+export class [[nodiscard]] get_value
 {
 public:
     template<tuple::pair_like FwdPair>

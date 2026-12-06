@@ -4,9 +4,9 @@ import std;
 
 import :decay_copy;
 
-export namespace grace::utility {
+namespace grace::utility {
 
-template<typename T>
+export template<typename T>
 [[nodiscard]] constexpr auto objectify(T &&v)
     noexcept(noexcept((decay_copy)(std::forward<T>(v))))
     -> decltype((decay_copy)(std::forward<T>(v)))
@@ -14,7 +14,7 @@ template<typename T>
     return (decay_copy)(std::forward<T>(v));
 }
 
-template<typename T>
+export template<typename T>
 [[nodiscard]] constexpr auto objectify(T &v)
     noexcept(noexcept(std::ref(v)))
     -> decltype(std::ref(v))

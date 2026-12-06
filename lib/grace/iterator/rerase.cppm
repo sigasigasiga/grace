@@ -8,9 +8,9 @@ concept iter_for_container =
     std::same_as<It, typename Container::const_iterator>
 ;
 
-export namespace grace::iterator {
+namespace grace::iterator {
 
-template<typename Container, iter_for_container<Container> It>
+export template<typename Container, iter_for_container<Container> It>
 [[nodiscard]] constexpr auto rerase(
     Container &container,
     std::reverse_iterator<It> rit
@@ -21,7 +21,7 @@ template<typename Container, iter_for_container<Container> It>
     return std::make_reverse_iterator(container.erase((++rit).base()));
 }
 
-template<typename Container, iter_for_container<Container> It>
+export template<typename Container, iter_for_container<Container> It>
 [[nodiscard]] constexpr auto rerase(
     Container &container,
     std::reverse_iterator<It> rbegin,

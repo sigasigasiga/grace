@@ -15,9 +15,9 @@ struct sequence_op
     }
 };
 
-export namespace grace::fn::bind {
+namespace grace::fn::bind {
 
-template<typename ...Fs>
+export template<typename ...Fs>
 [[nodiscard]] constexpr auto sequence(Fs &&...fs)
     noexcept(noexcept(std::bind_front(sequence_op(), std::tuple(std::forward<Fs>(fs)...))))
     -> decltype(std::bind_front(sequence_op(), std::tuple(std::forward<Fs>(fs)...)))

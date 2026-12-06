@@ -2,9 +2,9 @@ export module grace.fn.invoke:ignore_args;
 
 import std;
 
-export namespace grace::fn::invoke {
+namespace grace::fn::invoke {
 
-template<typename F, typename... Args>
+export template<typename F, typename... Args>
 constexpr auto ignore_args(F &&f, Args &&...)
     noexcept(noexcept(std::invoke(std::forward<F>(f))))
     -> decltype(std::invoke(std::forward<F>(f)))

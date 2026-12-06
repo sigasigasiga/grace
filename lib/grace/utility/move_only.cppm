@@ -1,8 +1,8 @@
 export module grace.utility:move_only;
 
-export namespace grace::utility {
+namespace grace::utility {
 
-class move_only
+export class move_only
 {
 public:
     constexpr move_only() = default;

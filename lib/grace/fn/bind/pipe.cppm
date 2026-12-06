@@ -15,9 +15,9 @@ struct fold_op
     }
 };
 
-export namespace grace::fn::bind {
+namespace grace::fn::bind {
 
-template<typename... Fs>
+export template<typename... Fs>
 [[nodiscard]] constexpr auto pipe(Fs &&...fs)
     noexcept(noexcept(std::bind_front(fold_op(), std::tuple(std::forward<Fs>(fs)...))))
     -> decltype(std::bind_front(fold_op(), std::tuple(std::forward<Fs>(fs)...)))

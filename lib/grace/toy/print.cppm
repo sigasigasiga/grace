@@ -1,20 +1,20 @@
 export module grace.toy:print;
 
-export namespace grace::toy {
+namespace grace::toy {
 
-template<typename...>
+export template<typename...>
 struct type_print;
 
-template<auto...>
+export template<auto...>
 struct value_print;
 
-template<typename... Ts>
+export template<typename... Ts>
 type_print<Ts...> print();
 
-template<typename... Ts>
+export template<typename... Ts>
 type_print<Ts &&...> print(Ts &&...);
 
-template<auto... Vs>
+export template<auto... Vs>
 value_print<Vs...> print();
 
 } // namespace grace::toy

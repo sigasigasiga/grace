@@ -5,9 +5,9 @@ import std;
 import grace.type_traits;
 import grace.utility;
 
-export namespace grace::fn::bind {
+namespace grace::fn::bind {
 
-template<typename F>
+export template<typename F>
 class [[nodiscard]] lazy_eval : private utility::storage_base<F>
 {
 public:

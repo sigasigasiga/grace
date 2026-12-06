@@ -2,9 +2,9 @@ export module grace.fn.op:subscript;
 
 import std;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-class [[nodiscard]] subscript
+export class [[nodiscard]] subscript
 {
 public:
     template<typename L, typename R>

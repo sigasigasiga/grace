@@ -19,10 +19,10 @@ struct unique_ptr_kind<std::unique_ptr<T, D &>>
     using ref_del = void;
 };
 
-export namespace grace::memory {
+namespace grace::memory {
 
 // allowing `deleter_type` to be a reference was a mistake
-template<typename FwdPtr, typename Ptr = std::remove_cvref_t<FwdPtr>>
+export template<typename FwdPtr, typename Ptr = std::remove_cvref_t<FwdPtr>>
 requires requires { typename unique_ptr_kind<Ptr>::ref_del; }
 [[nodiscard]] constexpr auto get_deleter(FwdPtr &&ptr)
     noexcept(noexcept(std::ref(ptr.get_deleter())))
@@ -32,7 +32,7 @@ requires requires { typename unique_ptr_kind<Ptr>::ref_del; }
 }
 
 // not having rvalue overloads for `get_deleter` was a mistake
-template<
+export template<
     typename FwdPtr,
     typename Ptr = std::remove_cvref_t<FwdPtr>,
     typename Del = Ptr::deleter_type,

@@ -2,9 +2,9 @@ export module grace.meta:string_literal;
 
 import std;
 
-export namespace grace::meta {
+namespace grace::meta {
 
-template<std::size_t N>
+export template<std::size_t N>
 struct [[nodiscard]] string_literal
 {
 public:

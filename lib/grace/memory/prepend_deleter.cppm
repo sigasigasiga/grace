@@ -10,11 +10,11 @@ import grace.utility;
 
 import grace.fn.invoke;
 
-export namespace grace::memory {
+namespace grace::memory {
 
 // NB: if `D`'s move constructor throws, the program is terminated.
 //     `std::unique_ptr`'s constructor has the same behavior
-template<typename T, typename D, typename F>
+export template<typename T, typename D, typename F>
 constexpr auto prepend_deleter(std::unique_ptr<T, D> p, F &&fn)
     noexcept
     -> decltype((to_unique_ptr<T>)(

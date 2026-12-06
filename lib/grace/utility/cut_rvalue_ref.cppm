@@ -2,10 +2,10 @@ export module grace.utility:cut_rvalue_ref;
 
 import std;
 
-export namespace grace::utility {
+namespace grace::utility {
 
 // usage: `cut_rvalue_ref(std::forward<T>(val))`
-template<typename T>
+export template<typename T>
 [[nodiscard]] constexpr auto cut_rvalue_ref(T &&value)
     noexcept(noexcept(static_cast<T>(std::forward<T>(value))))
     -> decltype(static_cast<T>(std::forward<T>(value)))

@@ -2,9 +2,9 @@ export module grace.iterator:ostream_joiner;
 
 import std;
 
-export namespace grace::iterator {
+namespace grace::iterator {
 
-template<typename DelimT, typename CharT = char, typename Traits = std::char_traits<CharT>>
+export template<typename DelimT, typename CharT = char, typename Traits = std::char_traits<CharT>>
 requires std::copy_constructible<DelimT> || std::move_constructible<DelimT>
 class [[nodiscard]] ostream_joiner
 {
@@ -65,7 +65,7 @@ private:
     bool m_first;
 };
 
-template<typename CharT, typename Traits, typename DelimT>
+export template<typename CharT, typename Traits, typename DelimT>
 auto make_ostream_joiner(std::basic_ostream<CharT, Traits> &os, DelimT &&delim)
 {
     return ostream_joiner<std::decay_t<DelimT>, CharT, Traits>(os, std::forward<DelimT>(delim));

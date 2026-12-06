@@ -2,9 +2,9 @@ export module grace.type_traits:copy_cvref;
 
 import std;
 
-export namespace grace::type_traits {
+namespace grace::type_traits {
 
-template<typename From, typename To>
+export template<typename From, typename To>
 class copy_const
 {
 public:
@@ -18,12 +18,12 @@ public:
     using type = To const;
 };
 
-template<typename From, typename To>
+export template<typename From, typename To>
 using copy_const_t = copy_const<From, To>::type;
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename From, typename To>
+export template<typename From, typename To>
 class copy_volatile
 {
 public:
@@ -37,24 +37,24 @@ public:
     using type = To volatile;
 };
 
-template<typename From, typename To>
+export template<typename From, typename To>
 using copy_volatile_t = copy_volatile<From, To>::type;
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename From, typename To>
+export template<typename From, typename To>
 class copy_cv
 {
 public:
     using type = copy_const_t<From, copy_volatile_t<From, To>>;
 };
 
-template<typename From, typename To>
+export template<typename From, typename To>
 using copy_cv_t = copy_cv<From, To>::type;
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename From, typename To>
+export template<typename From, typename To>
 class copy_lvalue_ref
 {
 public:
@@ -68,12 +68,12 @@ public:
     using type = To &;
 };
 
-template<typename From, typename To>
+export template<typename From, typename To>
 using copy_lvalue_ref_t = copy_lvalue_ref<From, To>::type;
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename From, typename To>
+export template<typename From, typename To>
 class copy_rvalue_ref
 {
 public:
@@ -87,24 +87,24 @@ public:
     using type = To &&;
 };
 
-template<typename From, typename To>
+export template<typename From, typename To>
 using copy_rvalue_ref_t = copy_rvalue_ref<From, To>::type;
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename From, typename To>
+export template<typename From, typename To>
 class copy_ref
 {
 public:
     using type = copy_lvalue_ref_t<From, copy_rvalue_ref_t<From, To>>;
 };
 
-template<typename From, typename To>
+export template<typename From, typename To>
 using copy_ref_t = copy_ref<From, To>::type;
 
 // -------------------------------------------------------------------------------------------------
 
-template<typename From, typename To>
+export template<typename From, typename To>
 class copy_cvref
 {
 private:
@@ -117,7 +117,7 @@ public:
     using type = to_cv_ref_t;
 };
 
-template<typename From, typename To>
+export template<typename From, typename To>
 using copy_cvref_t = copy_cvref<From, To>::type;
 
 } // namespace grace::type_traits

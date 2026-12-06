@@ -15,9 +15,9 @@ struct ignore_args_op
     }
 };
 
-export namespace grace::fn::wrap::args {
+namespace grace::fn::wrap::args {
 
-template<std::invocable F>
+export template<std::invocable F>
 [[nodiscard]] constexpr auto ignore(F &&fn)
     noexcept(noexcept(std::bind_front(ignore_args_op(), std::forward<F>(fn))))
     -> decltype(std::bind_front(ignore_args_op(), std::forward<F>(fn)))

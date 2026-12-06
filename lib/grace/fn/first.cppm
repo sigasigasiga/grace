@@ -2,9 +2,9 @@ export module grace.fn:first;
 
 import std;
 
-export namespace grace::fn {
+namespace grace::fn {
 
-class first
+export class first
 {
 public:
     constexpr first() = default;

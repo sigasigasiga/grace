@@ -2,10 +2,10 @@ export module grace.tuple:index_sequence_for_tuple;
 
 import std;
 
-export namespace grace::tuple {
+namespace grace::tuple {
 
 // Easy and SFINAE-friendly way to make an index sequence
-template<
+export template<
     typename FwdTuple,
     typename Tuple = std::remove_reference_t<FwdTuple>,
     std::size_t Size = std::tuple_size<Tuple>::value
@@ -15,7 +15,7 @@ template<
     return {};
 }
 
-template<typename FwdTuple>
+export template<typename FwdTuple>
 [[nodiscard]] constexpr auto index_sequence_for_tuple(FwdTuple &&)
     noexcept
     -> decltype(index_sequence_for_tuple<FwdTuple>())

@@ -15,9 +15,9 @@ struct unwrap_reference_op
     }
 };
 
-export namespace grace::fn::wrap::args {
+namespace grace::fn::wrap::args {
 
-template<typename F>
+export template<typename F>
 [[nodiscard]] constexpr auto unwrap_reference(F &&fn)
     noexcept(noexcept(std::bind_front(unwrap_reference_op(), std::forward<F>(fn))))
     -> decltype(std::bind_front(unwrap_reference_op(), std::forward<F>(fn)))

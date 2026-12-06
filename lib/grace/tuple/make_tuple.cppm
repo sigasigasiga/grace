@@ -2,10 +2,10 @@ export module grace.tuple:make_tuple;
 
 import std;
 
-export namespace grace::tuple {
+namespace grace::tuple {
 
 // like `std::make_tuple` but SFINAE-friendly
-template<typename ...Args>
+export template<typename ...Args>
 [[nodiscard]] constexpr auto make_tuple(Args &&...args)
     noexcept(noexcept(std::tuple<std::unwrap_ref_decay_t<Args>...>(std::forward<Args>(args)...)))
     -> decltype(std::tuple<std::unwrap_ref_decay_t<Args>...>(std::forward<Args>(args)...))
