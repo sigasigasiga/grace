@@ -2,9 +2,9 @@ export module grace.fn.op:indirect;
 
 import std;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-class [[nodiscard]] indirect
+export class [[nodiscard]] indirect
 {
 public:
     template<typename T>

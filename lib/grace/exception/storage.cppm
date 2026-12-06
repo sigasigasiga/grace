@@ -6,13 +6,13 @@ export module grace.exception:storage;
 
 import std;
 
-export namespace grace::exception {
+namespace grace::exception {
 
 // like `std::exception_ptr` but:
 // 1. has reference semantics
 // 2. cannot be null
 // 3. stores exceptions that are convertible to `ExBase` by pointer (`ExBase` may be `void`)
-template<typename ExBase>
+export template<typename ExBase>
 class [[nodiscard]] storage
 {
     static_assert(

@@ -4,11 +4,11 @@ import std;
 
 import grace.utility;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
 // unlike `copy_t`, the return value may be move-constructed
 // https://en.cppreference.com/w/cpp/standard_library/decay-copy
-class [[nodiscard]] decay_copy
+export class [[nodiscard]] decay_copy
 {
 public:
     template<typename T>

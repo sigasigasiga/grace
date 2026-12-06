@@ -2,7 +2,7 @@ export module grace.memory:shared_from_this_base;
 
 import std;
 
-export namespace grace::memory {
+namespace grace::memory {
 
 // multiple inheritance from esft-enabled classes is a pain:
 // 1. the class will have excess `weak_ptr`s in it
@@ -10,7 +10,7 @@ export namespace grace::memory {
 //
 // `esft_common_base` solves these problems by letting its users inherit virtually and
 // providing `shared_from_this` and `weak_from_this` that are implemented with deducing this
-class esft_common_base : public std::enable_shared_from_this<esft_common_base>
+export class esft_common_base : public std::enable_shared_from_this<esft_common_base>
 {
 protected:
     constexpr esft_common_base() = default;
@@ -61,12 +61,12 @@ private:
 // 3. `memory::make_shared` becomes the only way to construct it and it is optimal
 //
 // it is also derived from `esft_common_base` to solve the problem with multiple inheritance
-class shared_from_this_base;
+export class shared_from_this_base;
 
 template<typename T>
 concept sftb_makeable = std::convertible_to<T *, shared_from_this_base const volatile *>;
 
-class shared_from_this_base : public esft_common_base
+export class shared_from_this_base : public esft_common_base
 {
 public:
     template<sftb_makeable T>
@@ -105,7 +105,7 @@ public:
     }
 };
 
-template<typename T>
+export template<typename T>
 class universal_make_shared
 {
 public:
@@ -121,7 +121,7 @@ template<sftb_makeable T>
 class universal_make_shared<T> : public shared_from_this_base::make_shared_with_sftb_tag<T>
 {};
 
-template<typename T>
+export template<typename T>
 inline constexpr universal_make_shared<T> make_shared;
 
 } // namespace grace::memory

@@ -2,9 +2,9 @@ export module grace.fn.op:copy;
 
 import grace.utility;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-class [[nodiscard]] copy
+export class [[nodiscard]] copy
 {
 public:
     template<typename T>

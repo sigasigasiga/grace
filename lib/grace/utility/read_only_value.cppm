@@ -6,7 +6,7 @@ import :storage_base;
 import :private_base_cast;
 import grace.type_traits;
 
-export namespace grace::utility {
+namespace grace::utility {
 
 // In Rust mutability is not part of a type but a part of a variable.
 // That's an attempt to do something similar to that.
@@ -19,7 +19,7 @@ export namespace grace::utility {
 //    C++: `auto x = read_only_value(std::string()); auto y = std::move(x).release();`
 //
 //    In both examples `x` is moved-from and `y` is a new mutable variable
-template<typename T>
+export template<typename T>
 class read_only_value : private storage_base<T>
 {
 public:

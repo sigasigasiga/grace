@@ -2,9 +2,9 @@ export module grace.fn.bind:lift_invocable;
 
 import std;
 
-export namespace grace::fn::bind {
+namespace grace::fn::bind {
 
-template<auto Fn>
+export template<auto Fn>
 struct lift_invocable
 {
     template<typename ...Args>

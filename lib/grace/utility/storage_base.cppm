@@ -5,9 +5,9 @@ import std;
 import :private_base_cast;
 import grace.type_traits;
 
-export namespace grace::utility {
+namespace grace::utility {
 
-template<typename T>
+export template<typename T>
 class [[nodiscard]] storage_base
 {
 private:

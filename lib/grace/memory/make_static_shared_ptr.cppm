@@ -2,7 +2,7 @@ export module grace.memory:make_static_shared_ptr;
 
 import std;
 
-export namespace grace::memory {
+namespace grace::memory {
 
 // TODO: doesn't work on GCC. maybe it is not even complaint
 #if 0
@@ -10,7 +10,7 @@ export namespace grace::memory {
 // thanks to the lambda-parametrized non-type template parameter.
 //
 // https://stackoverflow.com/q/68798717/10961484
-template<typename T, typename... Args, auto = [] {}>
+export template<typename T, typename... Args, auto = [] {}>
 requires std::constructible_from<T, Args &&...>
 [[nodiscard]] std::shared_ptr<T> make_static_shared_ptr(Args &&...args)
     noexcept(std::is_nothrow_constructible_v<T, Args &&...>)

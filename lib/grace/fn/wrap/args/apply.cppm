@@ -13,9 +13,9 @@ struct apply_op
     }
 };
 
-export namespace grace::fn::wrap::args {
+namespace grace::fn::wrap::args {
 
-template<typename F>
+export template<typename F>
 [[nodiscard]] constexpr auto apply(F &&f)
     noexcept(noexcept(std::bind_front(apply_op(), std::forward<F>(f))))
     -> decltype(std::bind_front(apply_op(), std::forward<F>(f)))

@@ -53,9 +53,9 @@ private:
 template<typename F, typename Consignment>
 consign_impl(F, Consignment) -> consign_impl<F, Consignment>;
 
-export namespace grace::fn::bind {
+namespace grace::fn::bind {
 
-template<typename F, typename Consignment>
+export template<typename F, typename Consignment>
 [[nodiscard]] constexpr auto consign(F &&fn, Consignment &&consignment)
     noexcept(noexcept(consign_impl(std::forward<F>(fn), std::forward<Consignment>(consignment))))
     -> decltype(consign_impl(std::forward<F>(fn), std::forward<Consignment>(consignment)))

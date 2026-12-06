@@ -2,9 +2,9 @@ export module grace.bit:flag_set;
 
 import std;
 
-export namespace grace::bit {
+namespace grace::bit {
 
-template<typename T>
+export template<typename T>
 requires std::is_enum_v<T>
 class flag_set
 {

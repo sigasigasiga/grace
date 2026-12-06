@@ -2,9 +2,9 @@ export module grace.memory:to_unique_ptr;
 
 import std;
 
-export namespace grace::memory {
+namespace grace::memory {
 
-template<
+export template<
     typename T,
     typename Ptr,
     typename FwdDel = std::default_delete<T>,
@@ -17,7 +17,7 @@ auto to_unique_ptr(Ptr ptr, FwdDel &&del = FwdDel())
     return std::unique_ptr<T, Del>(ptr, std::forward<FwdDel>(del));
 }
 
-template<
+export template<
     typename T,
     typename Ptr,
     typename FwdDel = std::default_delete<T>,

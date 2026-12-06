@@ -5,10 +5,10 @@ import std;
 import grace.fn.bind;
 import grace.fn.op;
 
-export namespace grace::fn::wrap::ret {
+namespace grace::fn::wrap::ret {
 
 // useful for `std::optional::transform`
-template<typename F>
+export template<typename F>
 [[nodiscard]] constexpr auto decay_copy(F &&func)
     noexcept(noexcept(bind::pipe(std::forward<F>(func), op::decay_copy())))
     -> decltype(bind::pipe(std::forward<F>(func), op::decay_copy()))

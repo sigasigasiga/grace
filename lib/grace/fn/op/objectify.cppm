@@ -4,9 +4,9 @@ import std;
 
 import grace.utility;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-class [[nodiscard]] objectify
+export class [[nodiscard]] objectify
 {
 public:
     template<typename T>

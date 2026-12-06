@@ -2,11 +2,11 @@ export module grace.fn.bind:lift_function;
 
 import std;
 
-export namespace grace::fn::bind {
+namespace grace::fn::bind {
 
 // make a class from a function pointer that doesn't take any space and
 // correctly adds it to the overload set
-template<auto V>
+export template<auto V>
 struct lift_function;
 
 template<

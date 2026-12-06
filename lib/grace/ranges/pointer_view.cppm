@@ -4,13 +4,13 @@ import std;
 
 import grace.memory;
 
-export namespace grace::ranges {
+namespace grace::ranges {
 
 // This class allows to create an owning view from a fancy pointer.
 //
 // It is better then `views::iota(0uz, size) | views::transform(grace::fn::bind::index_in(ptr))`
 // because it only stores 2 pointers, while this combined view stores two `std::size_t`s and a ptr
-template<typename Ptr, typename Sent>
+export template<typename Ptr, typename Sent>
 requires
     std::move_constructible<Ptr> &&
     std::copy_constructible<Sent> &&

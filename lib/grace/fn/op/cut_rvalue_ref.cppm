@@ -4,9 +4,9 @@ import std;
 
 import grace.utility;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-class [[nodiscard]] cut_rvalue_ref
+export class [[nodiscard]] cut_rvalue_ref
 {
 public:
     template<typename T>

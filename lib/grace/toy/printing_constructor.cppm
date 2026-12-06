@@ -2,9 +2,9 @@ export module grace.toy:printing_constructor;
 
 import std;
 
-export namespace grace::toy {
+namespace grace::toy {
 
-class printing_constructor
+export class printing_constructor
 {
 public:
     printing_constructor()

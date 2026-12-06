@@ -2,9 +2,9 @@ export module grace.fn.op:throw_exception;
 
 import std;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-class [[nodiscard]] throw_exception
+export class [[nodiscard]] throw_exception
 {
 public:
     template<typename T>

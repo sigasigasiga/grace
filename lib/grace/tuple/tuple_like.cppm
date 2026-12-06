@@ -32,9 +32,9 @@ concept adl_gettable = requires(FwdTuple &&tup) {
     { get<I>(std::forward<FwdTuple>(tup)) } -> convertible_to_tuple_element_ref<I, FwdTuple>;
 };
 
-export namespace grace::tuple {
+namespace grace::tuple {
 
-template<typename T>
+export template<typename T>
 concept tuple_like =
     []<std::size_t... Is>(std::index_sequence<Is...>) constexpr {
         // Notes:
@@ -52,7 +52,7 @@ concept tuple_like =
         (index_sequence_for_tuple<T>)()
     );
 
-template<typename T>
+export template<typename T>
 concept pair_like = tuple_like<T> && std::tuple_size<std::remove_reference_t<T>>::value == 2;
 
 } // namespace grace::tuple

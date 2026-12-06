@@ -5,13 +5,13 @@ import std;
 import grace.type_traits;
 import grace.utility;
 
-export namespace grace::ranges {
+namespace grace::ranges {
 
 // similar to `boost::asio::consign`.
 // originally i planned to make `pointer_view` which'd accept a fancy ptr and a sentinel for it
 // then the `begin` would be implemented as `std::to_pointer(fancy_ptr_)` and `end` is just `sent_`
 // but `std::to_pointer` is not available for `std::unique_ptr<T[]>`, so i came up with this
-template<std::ranges::view View, typename Value>
+export template<std::ranges::view View, typename Value>
 class consign_view : public std::ranges::view_interface<consign_view<View, Value>>,
                      // standard requires that views must copy and move construction must be O(1)
                      // we cannot guarantee that copying of `Value` is O(1), so we have disable it
@@ -66,7 +66,7 @@ namespace views {
 
 #if 0
 
-template<typename Value>
+export template<typename Value>
 class consign_closure : public std::ranges::range_adaptor_closure<consign_closure<Value>>
 {
 public:
@@ -88,7 +88,7 @@ private:
     Value value_;
 };
 
-constexpr auto consign(auto value)
+export constexpr auto consign(auto value)
     noexcept(noexcept(consign_closure(std::move(value))))
     -> decltype(consign_closure(std::move(value)))
 {

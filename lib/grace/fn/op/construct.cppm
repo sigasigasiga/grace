@@ -2,9 +2,9 @@ export module grace.fn.op:construct;
 
 import std;
 
-export namespace grace::fn::op {
+namespace grace::fn::op {
 
-template<typename T>
+export template<typename T>
 requires std::is_object_v<T>
 class [[nodiscard]] construct
 {
@@ -20,7 +20,7 @@ public:
     }
 };
 
-template<typename T>
+export template<typename T>
 requires std::is_object_v<T>
 class [[nodiscard]] brace_construct
 {

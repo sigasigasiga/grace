@@ -1,8 +1,8 @@
 export module grace.utility:scoped;
 
-export namespace grace::utility {
+namespace grace::utility {
 
-class scoped
+export class scoped
 {
 public:
     constexpr scoped() = default;

@@ -2,10 +2,10 @@ export module grace.iterator:remove_const;
 
 import std;
 
-export namespace grace::iterator {
+namespace grace::iterator {
 
 // https://stackoverflow.com/a/10669041/10961484
-template<typename Container, typename ConstIterator>
+export template<typename Container, typename ConstIterator>
 [[nodiscard]] constexpr auto remove_const(Container& c, ConstIterator it)
     noexcept(noexcept(c.erase(it, it)))
     -> decltype(auto)
