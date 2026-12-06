@@ -64,8 +64,6 @@ public:
 
 namespace views {
 
-#if 0
-
 export template<typename Value>
 class consign_closure : public std::ranges::range_adaptor_closure<consign_closure<Value>>
 {
@@ -94,8 +92,6 @@ export constexpr auto consign(auto value)
 {
     return consign_closure(std::move(value));
 }
-
-#endif // __cpp_lib_ranges >= 202202L
 
 } // namespace views
 
