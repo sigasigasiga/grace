@@ -57,7 +57,7 @@ private:
 // 1. the only thing that sftb-derived classes need to do
 //    is to put `sftb_tag` as the first constructor argument and init the base class with it
 // 2. classes that are derived from `A` also need to put `sftb_tag` as the first constructor arg,
-//    and then they should forward it to the derived class
+//    and then they should forward it to the base class
 // 3. `memory::make_shared` becomes the only way to construct it and it is optimal
 //
 // it is also derived from `esft_common_base` to solve the problem with multiple inheritance
