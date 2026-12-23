@@ -20,6 +20,14 @@ protected:
 
 public:
     [[nodiscard]] auto shared_from_this(this auto &&self) { return self.make_sft(); }
+
+    // NB: unlike `std::enable_shared_from_this::weak_from_this`, this returns an empty `weak_ptr`
+    // (not an expired one that still shares ownership) if the object has already expired,
+    // i.e. when called from a destructor. this is because `weak_ptr` has no aliasing constructor.
+    //
+    // it matters for owner-based comparison, e.g. when an object removes itself from
+    // a `std::set<std::weak_ptr<T>, std::owner_less<>>` in its destructor. in this case use
+    // `this->std::enable_shared_from_this<esft_common_base>::weak_from_this()` instead
     [[nodiscard]] auto weak_from_this(this auto &&self) noexcept { return self.make_wft(); }
 
 private:
